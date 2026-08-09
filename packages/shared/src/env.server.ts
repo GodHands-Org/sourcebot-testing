@@ -396,12 +396,12 @@ const options = {
         REDIS_TLS_KEY_PASSPHRASE: z.string().optional(),
 
         CONNECTION_MANAGER_UPSERT_TIMEOUT_MS: numberSchema.default(300000),
-        REPO_SYNC_RETRY_BASE_SLEEP_SECONDS: numberSchema.default(60),
+        REPO_SYNC_RETRY_BASE_SLEEP_SECONDS: numberSchema.default(600),
 
-        GITLAB_CLIENT_QUERY_TIMEOUT_SECONDS: numberSchema.default(60 * 10),
+        GITLAB_CLIENT_QUERY_TIMEOUT_SECONDS: numberSchema.default(60 * 10 * 60),
 
         SOURCEBOT_LOG_LEVEL: z.enum(["info", "debug", "warn", "error"]).default("info"),
-        SOURCEBOT_STRUCTURED_LOGGING_ENABLED: booleanSchema.default("false"),
+        SOURCEBOT_STRUCTURED_LOGGING_ENABLED: booleanSchema.default("true"),
         SOURCEBOT_STRUCTURED_LOGGING_FILE: z.string().optional(),
 
         // Configure the default maximum number of search results to return by default.
